@@ -35,8 +35,8 @@
 |[SDL2 (Emscripten port)](https://github.com/libsdl-org/SDL/tree/55b03c7493a7abed33cf803d1380a40fa8af903f)|2.24.2|Zlib; per-file notices retained in source|[原文](licenses/sdl2/LICENSE.txt) / [全表示](licenses/sdl2/)|
 |[gifuct-js](https://github.com/matt-way/gifuct-js)|2.1.2|MIT|[原文](licenses/gifuct-js/LICENSE.txt) / [全表示](licenses/gifuct-js/)|
 |[js-binary-schema-parser](https://github.com/matt-way/jsBinarySchemaParser)|2.0.3|MIT|[原文](licenses/js-binary-schema-parser/LICENSE.txt) / [全表示](licenses/js-binary-schema-parser/)|
-|[Vite browser preload helpers](https://github.com/vitejs/vite/tree/v7.3.6)|7.3.6|MIT|[原文](licenses/vite/LICENSE.txt) / [全表示](licenses/vite/)|
-|[@rollup/plugin-commonjs generated CommonJS wrappers](https://github.com/rollup/plugins/tree/commonjs-v29.0.0/packages/commonjs)|29.0.0 (bundled in Vite 7.3.6; upstream pnpm-lock.yaml)|MIT|[原文](licenses/rollup-commonjs/LICENSE.txt) / [全表示](licenses/rollup-commonjs/)|
+|[Vite browser preload helpers](https://github.com/vitejs/vite/tree/v7.3.8)|7.3.8|MIT|[原文](licenses/vite/LICENSE.txt) / [全表示](licenses/vite/)|
+|[@rollup/plugin-commonjs generated CommonJS wrappers](https://github.com/rollup/plugins/tree/commonjs-v29.0.0/packages/commonjs)|29.0.0 (bundled in Vite 7.3.8; upstream pnpm-lock.yaml)|MIT|[原文](licenses/rollup-commonjs/LICENSE.txt) / [全表示](licenses/rollup-commonjs/)|
 
 各行の著作権者と変更状態は機械可読一覧に記録し、WebのThird-party licensesページにも表示しています。GIFnoteは第三者ソースと配信coreを変更していません。JS依存はViteでバンドル・縮小しています。上流fork・FFmpeg frontendの変更・ビルド時パッチはソースに保持しています。
 
@@ -47,7 +47,7 @@
 - FreeTypeは、このGPLv2互換coreの提供ではGPL-2.0-or-laterを選択します。FTLという別選択肢、BDF/PCFのX11系表示、内蔵zlibの表示も保持しています。
 - Emscripten固有部はMITを選択し、NCSAの代替本文も保持しています。muslはMITおよび個別BSD等、LLVM compiler-rt/libc++/libc++abi/libunwindはApache-2.0 WITH LLVM-exceptionおよび原文記載の旧ライセンスです。これらを一律にMITと表記しません。
 - libvpx / libwebpのPATENTS、Opus COPYING中の追加条項も同梱しています。
-- Viteはブラウザ向けpreload helperのみ、@rollup/plugin-commonjsはブラウザ向けCommonJS生成wrapperのみが対象です。後者の29.0.0はVite 7.3.6の上流pnpm-lock.yamlで確認しました。両者の著作権・MIT本文を同梱しています。
+- Viteはブラウザ向けpreload helperのみ、@rollup/plugin-commonjsはブラウザ向けCommonJS生成wrapperのみが対象です。後者の29.0.0はVite 7.3.8の上流pnpm-lock.yamlで確認しました。両者の著作権・MIT本文を同梱しています。
 - SDL2 2.24.2はEmscriptenの -sUSE_SDL=2 が指定する入力です。最終WASMに残る範囲は未確認のため、独立したブラウザ配布ライブラリとは数えていません。元リンクマップがないためEmscripten system libraryのファイル単位の残存範囲も未確定です。
 - SOURCE-NOTICES.txtは固定ソース中の著作権・許諾コメントを原文で集めた補助資料です。無効なプラットフォーム実装や除去されるコードの表示も含み得ます。そこにある全コードを配信していると主張するものではありません。ソースアーカイブに元ファイルと個別表示を保持しています。
 

@@ -5,7 +5,7 @@
     "@ffmpeg/ffmpeg": "0.12.15",
     "gifuct-js": "2.1.2",
     "js-binary-schema-parser": "2.0.3",
-    "vite": "7.3.6"
+    "vite": "7.3.8"
   },
   "components": [
     {
@@ -687,16 +687,16 @@
     {
       "id": "vite",
       "name": "Vite browser preload helpers",
-      "version": "7.3.6",
+      "version": "7.3.8",
       "copyright": "Copyright (c) 2019-present, VoidZero Inc. and Vite contributors",
-      "upstream": "https://github.com/vitejs/vite/tree/v7.3.6",
+      "upstream": "https://github.com/vitejs/vite/tree/v7.3.8",
       "license": "MIT",
       "changes": "GIFnoteによる変更なし。ビルド時に生成・縮小。",
       "scope": "配信される小さなruntime helperのみ。Vite開発サーバーやRollup本体を配信するものではありません。",
       "documents": [
         {
           "path": "vite/LICENSE.txt",
-          "upstream": "https://github.com/vitejs/vite/blob/v7.3.6/packages/vite/LICENSE.md",
+          "upstream": "https://github.com/vitejs/vite/blob/v7.3.8/packages/vite/LICENSE.md",
           "sha256": "444c5ec3bf7f798af5c5179d734673cbcb115b22b1ef48e6d85bc941ac8777a2"
         }
       ]
@@ -704,7 +704,7 @@
     {
       "id": "rollup-commonjs",
       "name": "@rollup/plugin-commonjs generated CommonJS wrappers",
-      "version": "29.0.0 (bundled in Vite 7.3.6; upstream pnpm-lock.yaml)",
+      "version": "29.0.0 (bundled in Vite 7.3.8; upstream pnpm-lock.yaml)",
       "copyright": "Copyright (c) 2019 RollupJS Plugin Contributors",
       "upstream": "https://github.com/rollup/plugins/tree/commonjs-v29.0.0/packages/commonjs",
       "license": "MIT",
@@ -713,7 +713,7 @@
       "documents": [
         {
           "path": "rollup-commonjs/LICENSE.txt",
-          "upstream": "https://github.com/vitejs/vite/blob/v7.3.6/packages/vite/LICENSE.md",
+          "upstream": "https://github.com/vitejs/vite/blob/v7.3.8/packages/vite/LICENSE.md",
           "sha256": "06cf118fa0b4f74c8c537d7f5d511ec8ba9fffb75c74fa5ec91753ef5d089658"
         }
       ]

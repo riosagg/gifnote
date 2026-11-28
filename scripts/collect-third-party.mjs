@@ -93,16 +93,16 @@ for (const [id, version] of [['gifuct-js', '2.1.2'], ['js-binary-schema-parser',
   components.push({ id, name: id, version, license: 'MIT', copyright: 'Copyright (c) 2015 Matt Way' + (id === 'gifuct-js' ? '; deinterlace: Copyright (c) 2011 Shachaf Ben-Kiki; LZW original: Copyright (c) 2013 Xcellent Creations, Inc.' : ''), upstream: `https://github.com/matt-way/${id === 'gifuct-js' ? id : 'jsBinarySchemaParser'}`, changes: 'GIFnoteによるソース変更なし。Viteによるバンドル・縮小あり。派生元の移植はgifuct-js上流によるもの。', scope: 'ブラウザ用JavaScriptに同梱。', documents });
 }
 const vite = await json('node_modules/vite/package.json');
-if (vite.version !== '7.3.6') throw Error('Review Vite runtime notices after updating Vite');
+if (vite.version !== '7.3.8') throw Error('Review Vite runtime notices after updating Vite');
 const viteLicense = (await read('node_modules/vite/LICENSE.md')).toString();
 const start = viteLicense.indexOf('## @rollup/plugin-alias');
 const end = viteLicense.indexOf('\n## ', start + 4);
 for (const entry of [
-  { id: 'vite', name: 'Vite browser preload helpers', version: vite.version, copyright: 'Copyright (c) 2019-present, VoidZero Inc. and Vite contributors', text: viteLicense.split('# Licenses of bundled dependencies')[0], upstream: 'https://github.com/vitejs/vite/tree/v7.3.6' },
-  { id: 'rollup-commonjs', name: '@rollup/plugin-commonjs generated CommonJS wrappers', version: '29.0.0 (bundled in Vite 7.3.6; upstream pnpm-lock.yaml)', copyright: 'Copyright (c) 2019 RollupJS Plugin Contributors', text: viteLicense.slice(start, end), upstream: 'https://github.com/rollup/plugins/tree/commonjs-v29.0.0/packages/commonjs' },
+  { id: 'vite', name: 'Vite browser preload helpers', version: vite.version, copyright: 'Copyright (c) 2019-present, VoidZero Inc. and Vite contributors', text: viteLicense.split('# Licenses of bundled dependencies')[0], upstream: `https://github.com/vitejs/vite/tree/v${vite.version}` },
+  { id: 'rollup-commonjs', name: '@rollup/plugin-commonjs generated CommonJS wrappers', version: `29.0.0 (bundled in Vite ${vite.version}; upstream pnpm-lock.yaml)`, copyright: 'Copyright (c) 2019 RollupJS Plugin Contributors', text: viteLicense.slice(start, end), upstream: 'https://github.com/rollup/plugins/tree/commonjs-v29.0.0/packages/commonjs' },
 ]) {
   if (!entry.text.includes('Permission is hereby granted')) throw Error(`Missing license: ${entry.id}`);
-  components.push({ ...entry, text: undefined, license: 'MIT', changes: 'GIFnoteによる変更なし。ビルド時に生成・縮小。', scope: '配信される小さなruntime helperのみ。Vite開発サーバーやRollup本体を配信するものではありません。', documents: [await document(entry.id, 'LICENSE', Buffer.from(entry.text), 'https://github.com/vitejs/vite/blob/v7.3.6/packages/vite/LICENSE.md')] });
+  components.push({ ...entry, text: undefined, license: 'MIT', changes: 'GIFnoteによる変更なし。ビルド時に生成・縮小。', scope: '配信される小さなruntime helperのみ。Vite開発サーバーやRollup本体を配信するものではありません。', documents: [await document(entry.id, 'LICENSE', Buffer.from(entry.text), `https://github.com/vitejs/vite/blob/v${vite.version}/packages/vite/LICENSE.md`)] });
 }
-await writeFile(resolve(root, 'licenses/manifest.json'), JSON.stringify({ schemaVersion: 1, packages: { '@ffmpeg/core': '0.12.10', '@ffmpeg/ffmpeg': '0.12.15', 'gifuct-js': '2.1.2', 'js-binary-schema-parser': '2.0.3', vite: '7.3.6' }, components }, null, 2) + '\n');
+await writeFile(resolve(root, 'licenses/manifest.json'), JSON.stringify({ schemaVersion: 1, packages: { '@ffmpeg/core': '0.12.10', '@ffmpeg/ffmpeg': '0.12.15', 'gifuct-js': '2.1.2', 'js-binary-schema-parser': '2.0.3', vite: vite.version }, components }, null, 2) + '\n');
 console.log(`Collected ${components.length} component notice groups. Review before building.`);
